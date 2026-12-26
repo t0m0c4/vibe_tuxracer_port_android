@@ -375,29 +375,30 @@ fun CourseSelectScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color(0xAA07192E))
                         .border(1.dp, Color(0x557DD3FC), RoundedCornerShape(16.dp))
-                        .padding(14.dp)
+                        .padding(12.dp)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         getPreview(selected)?.let { bmp ->
                             Image(
                                 bitmap = bmp,
                                 contentDescription = selected.name,
                                 modifier = Modifier
-                                    .size(width = 140.dp, height = 90.dp)
+                                    .size(width = 128.dp, height = 80.dp)
                                     .clip(RoundedCornerShape(10.dp)),
                                 contentScale = ContentScale.Crop
                             )
                         }
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(selected.name, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black)
-                            Text("By ${selected.author}", color = Color(0xFF7DD3FC), fontSize = 12.sp)
-                            Spacer(Modifier.height(4.dp))
+                            Text(selected.name, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Black)
+                            Text("By ${selected.author}", color = Color(0xFF7DD3FC), fontSize = 11.sp)
+                            Spacer(Modifier.height(2.dp))
                             Text(
                                 text = selected.description,
                                 color = Color(0xFFE2E8F0),
-                                fontSize = 12.sp,
+                                fontSize = 11.sp,
+                                lineHeight = 15.sp,
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -405,7 +406,7 @@ fun CourseSelectScreen(
                     }
 
                     // Light condition selector
-                    Text("LIGHTING", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text("LIGHTING", color = Color(0xFF94A3B8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         LightCondition.entries.forEach { cond ->
                             val active = light == cond
@@ -415,7 +416,7 @@ fun CourseSelectScreen(
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (active) Color(0xFF0284C7) else Color(0x44FFFFFF))
                                     .clickable { light = cond }
-                                    .padding(vertical = 7.dp),
+                                    .padding(vertical = 6.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(cond.label, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -445,11 +446,11 @@ fun CourseSelectScreen(
 
                     Button(
                         onClick = { onStartCourse(selected, light, snow, mirrored) },
-                        modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(44.dp),
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0EA5E9))
                     ) {
-                        Text("START RACE!", fontWeight = FontWeight.Black, fontSize = 16.sp)
+                        Text("START RACE!", fontWeight = FontWeight.Black, fontSize = 15.sp)
                     }
                 }
             }
@@ -566,9 +567,9 @@ fun GyroSettingsScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color(0xAA07192E))
                         .border(1.dp, Color(0x557DD3FC), RoundedCornerShape(16.dp))
-                        .padding(14.dp)
+                        .padding(12.dp)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -576,25 +577,25 @@ fun GyroSettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column {
-                            Text("LIVE GYRO MONITOR", color = Color(0xFF7DD3FC), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text("LIVE GYRO MONITOR", color = Color(0xFF7DD3FC), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             Text(
                                 text = "${gyro.activeSensorName}  •  ${String.format(Locale.US, "%+.1f°", liveAngle)}",
                                 color = Color.White,
-                                fontSize = 13.sp
+                                fontSize = 12.sp
                             )
                         }
                         Button(
                             onClick = { gyro.recenter() },
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7))
                         ) {
-                            Text("Recenter Now", fontSize = 12.sp)
+                            Text("Recenter Now", fontSize = 11.sp)
                         }
                     }
 
-                    GyroSteerBar(steer = liveSteer, modifier = Modifier.fillMaxWidth().height(16.dp))
+                    GyroSteerBar(steer = liveSteer, modifier = Modifier.fillMaxWidth().height(12.dp))
 
-                    Spacer(Modifier.height(4.dp))
-                    Text("STEERING MODE", color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text("STEERING MODE", color = Color(0xFF94A3B8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
 
                     SteeringMode.entries.forEach { mode ->
                         val active = settings.mode == mode
@@ -613,10 +614,10 @@ fun GyroSettingsScreen(
                                     onUpdateGyro(settings)
                                     gyro.recenter()
                                 }
-                                .padding(10.dp)
+                                .padding(horizontal = 10.dp, vertical = 7.dp)
                         ) {
-                            Text(mode.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Text(mode.subtitle, color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                            Text(mode.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(mode.subtitle, color = Color(0xFFCBD5E1), fontSize = 10.sp, lineHeight = 13.sp)
                         }
                     }
                 }
@@ -628,15 +629,15 @@ fun GyroSettingsScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color(0xAA07192E))
                         .border(1.dp, Color(0x557DD3FC), RoundedCornerShape(16.dp))
-                        .padding(14.dp)
+                        .padding(12.dp)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     Text(
                         text = String.format(Locale.US, "Steering Sensitivity: %.2fx", settings.sensitivity),
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
+                        fontSize = 12.sp
                     )
                     Slider(
                         value = settings.sensitivity,
@@ -645,6 +646,7 @@ fun GyroSettingsScreen(
                             onUpdateGyro(settings)
                         },
                         valueRange = 0.5f..2.5f,
+                        modifier = Modifier.height(34.dp),
                         colors = SliderDefaults.colors(thumbColor = Color(0xFF38BDF8), activeTrackColor = Color(0xFF38BDF8))
                     )
 
@@ -652,7 +654,7 @@ fun GyroSettingsScreen(
                         text = String.format(Locale.US, "Center Deadzone: %.1f°", settings.deadzoneDeg),
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
+                        fontSize = 12.sp
                     )
                     Slider(
                         value = settings.deadzoneDeg,
@@ -661,6 +663,7 @@ fun GyroSettingsScreen(
                             onUpdateGyro(settings)
                         },
                         valueRange = 0f..8f,
+                        modifier = Modifier.height(34.dp),
                         colors = SliderDefaults.colors(thumbColor = Color(0xFF38BDF8), activeTrackColor = Color(0xFF38BDF8))
                     )
 

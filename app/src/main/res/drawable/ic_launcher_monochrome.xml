@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Extreme Tux Racer iconic herring silhouette for Material You themed icons -->
+    <group
+        android:scaleX="1.12"
+        android:scaleY="1.12"
+        android:translateX="-119"
+        android:translateY="-67">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M131.78,107.29 C131.78,107.29 139.54,90.00 163.64,102.49 C176.31,96.92 174.68,95.76 175.08,97.30 C175.49,98.84 173.45,104.60 174.06,106.14 C174.68,107.68 177.38,114.08 175.90,114.21 C173.65,114.40 165.48,110.75 164.87,111.52 C164.26,112.29 144.03,124.39 131.78,107.29 Z" />
+    </group>
+</vector>

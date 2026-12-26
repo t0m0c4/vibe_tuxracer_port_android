@@ -1,6 +1,22 @@
-# Extreme Tux Racer — Android Gyro Port
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" alt="Extreme Tux Racer Android Icon" width="110" />
+</p>
 
-An Android port of the open-source Linux downhill racing game **[Extreme Tux Racer](https://github.com/lutris/extremetuxracer)**, built with Kotlin, OpenGL ES 2.0, Jetpack Compose, and **Android Gyroscope steering**.
+<h1 align="center">Extreme Tux Racer — Android Gyro Port</h1>
+
+<p align="center">
+  An Android port of the open-source Linux downhill racing game <a href="https://github.com/lutris/extremetuxracer"><b>Extreme Tux Racer</b></a>, built with Kotlin, OpenGL ES 2.0, Jetpack Compose, and <b>Android Gyroscope steering</b>.
+</p>
+
+## Screenshots
+
+| Live 3D Gameplay (Bunny Hill) | Home Menu |
+| :---: | :---: |
+| ![Live 3D Gameplay on Bunny Hill](screenshots/03_gameplay_bunny_hill.png) | ![Home Menu](screenshots/01_home_menu.png) |
+
+| 22 Classic Courses & Lighting Options | Gyro Steering & Settings |
+| :---: | :---: |
+| ![Course Selection](screenshots/02_course_select.png) | ![Gyro Steering and Settings](screenshots/04_gyro_settings.png) |
 
 ## Features
 
@@ -43,4 +59,4 @@ An Android port of the open-source Linux downhill racing game **[Extreme Tux Rac
 
 ## License & Attribution
 
-Game assets and original engine design are derived from **Extreme Tux Racer** (licensed under **GNU General Public License v2** — see `app/src/main/assets/etr/COPYING`).
+Game assets, icon artwork, and original engine design are derived from **Extreme Tux Racer** (licensed under **GNU General Public License v2** — see `app/src/main/assets/etr/COPYING`).

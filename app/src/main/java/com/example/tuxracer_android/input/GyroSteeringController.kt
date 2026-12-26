@@ -67,7 +67,7 @@ class GyroSteeringController(
     // Calibration offsets
     private var centerTiltDeg = 0f
     private var centerYawRad = 0f
-    private var needsRecenter = false
+    private var needsRecenter = true
     private var lastTiltDeg = 0f
     private var lastYawRad = 0f
 
